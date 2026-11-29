@@ -36,7 +36,7 @@ inline void writeFileContent(const QString& filePath, const T& content, bool isA
 {
     QFile file(filePath);
     QIODevice::OpenMode mode = asText ? (QIODevice::WriteOnly | QIODevice::Text) : QIODevice::WriteOnly;
-    mode = isAppend ? (mode | QIODevice::Append) : mode;
+    mode = isAppend ? (mode | QIODevice::Append) : (mode | QIODevice::Truncate);
     if (!file.open(mode))
         throw std::runtime_error("Failed to open file: " + filePath.toStdString());
 
