@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# PAIGC
+# AIGO: AI-Generated Only
 
 set -eu
 

@@ -1,4 +1,4 @@
-:: PAIGC
+:: AIGO: AI-Generated Only
 
 @echo off
 setlocal EnableExtensions

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# PAIGC
+# AIGO: AI-Generated Only
 
 # compress_videos.sh — Batch video compression using FFmpeg.
 #

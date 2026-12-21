@@ -1,4 +1,4 @@
-:: PAIGC
+:: AIGO: AI-Generated Only
 
 @echo off
 :: Switch to UTF-8 code page so PowerShell output with non-ASCII paths is handled correctly.
