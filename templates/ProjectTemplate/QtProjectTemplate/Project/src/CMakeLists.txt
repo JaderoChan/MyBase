@@ -10,8 +10,7 @@ configure_file(
 )
 
 # 头文件（可用于在 Visual Studio 等 IDE 的项目文件树中显示头文件）
-set(
-    HEADERS
+set(HEADERS
 
     "${CMAKE_CURRENT_BINARY_DIR}/include/app_defines.h"
 
@@ -31,8 +30,7 @@ set(
 )
 
 # 源文件
-set(
-    SRCS
+set(SRCS
 
     ./app/app_configuration.cpp
     ./app/app_logo_icon.cpp
@@ -46,9 +44,7 @@ set(
 )
 
 # UI 文件
-set(
-    UIS
-)
+set(UIS)
 
 # QRC 文件
 set(QRC "${RESOURCES_DIR}/app.qrc")
@@ -75,17 +71,17 @@ endif()
 ###########
 
 # 配置头文件路径。
-target_include_directories(
-    ${PROJECT_NAME} PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}"
-    "${CMAKE_CURRENT_BINARY_DIR}/include"
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}"
+        "${CMAKE_CURRENT_BINARY_DIR}/include"
 )
 
 # 链接依赖库。
-target_link_libraries(
-    ${PROJECT_NAME} PRIVATE
-    Qt${QT_VERSION_MAJOR}::Widgets
-    easy_translate::easy_translate
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+        Qt${QT_VERSION_MAJOR}::Widgets
+        easy_translate::easy_translate
 )
 
 ###############
@@ -100,18 +96,18 @@ endif()
 # 指定为 GUI 应用程序。
 if(WIN32)
     option(KEEP_TERMINAL "Keep terminal window" OFF)
-    set_target_properties(
-        ${PROJECT_NAME} PROPERTIES
-        WIN32_EXECUTABLE $<NOT:$<BOOL:${KEEP_TERMINAL}>>
+    set_target_properties(${PROJECT_NAME}
+        PROPERTIES
+            WIN32_EXECUTABLE $<NOT:$<BOOL:${KEEP_TERMINAL}>>
     )
 endif()
 
 # 程序退出时是否提取翻译ID列表。
 option(DUMP_TRANSLATION_ID "Dump all translation IDs to temp file." OFF)
-target_compile_definitions(
-    ${PROJECT_NAME} PRIVATE
-    $<$<BOOL:${DUMP_TRANSLATION_ID}>:EASY_TRANSLATE_COLLECT_TRANSLATION_ID>
-    $<$<BOOL:${DUMP_TRANSLATION_ID}>:DUMP_TRANSLATION_ID>
+target_compile_definitions(${PROJECT_NAME}
+    PRIVATE
+        $<$<BOOL:${DUMP_TRANSLATION_ID}>:EASY_TRANSLATE_COLLECT_TRANSLATION_ID>
+        $<$<BOOL:${DUMP_TRANSLATION_ID}>:DUMP_TRANSLATION_ID>
 )
 
 # 配置应用资源/属性。
@@ -163,9 +159,9 @@ elseif(APPLE)
     endforeach()
     foreach(INFO_PLIST_STRINGS_NAME IN LISTS INFO_PLIST_STRINGS_NAMES)
         set(INFO_PLIST_STRINGS_FILE "${CMAKE_CURRENT_BINARY_DIR}/${INFO_PLIST_STRINGS_NAME}/InfoPlist.strings")
-        set_source_files_properties(
-            "${INFO_PLIST_STRINGS_FILE}" PROPERTIES
-            MACOSX_PACKAGE_LOCATION "Resources/${INFO_PLIST_STRINGS_NAME}"
+        set_source_files_properties("${INFO_PLIST_STRINGS_FILE}"
+            PROPERTIES
+                MACOSX_PACKAGE_LOCATION "Resources/${INFO_PLIST_STRINGS_NAME}"
         )
         target_sources(${PROJECT_NAME} PRIVATE "${INFO_PLIST_STRINGS_FILE}")
     endforeach()
@@ -179,16 +175,16 @@ elseif(APPLE)
     )
 
     # 应用图标
-    set_source_files_properties(
-        ${APP_ICON} PROPERTIES
-        MACOSX_PACKAGE_LOCATION "Resources"
+    set_source_files_properties("${APP_ICON}"
+        PROPERTIES
+            MACOSX_PACKAGE_LOCATION "Resources"
     )
     target_sources(${PROJECT_NAME} PRIVATE "${APP_ICON}")
 
-    set_target_properties(
-        ${PROJECT_NAME} PROPERTIES
-        MACOSX_BUNDLE ON
-        MACOSX_BUNDLE_INFO_PLIST "${MACOSX_BUNDLE_INFO_PLIST}"
+    set_target_properties(${PROJECT_NAME}
+        PROPERTIES
+            MACOSX_BUNDLE ON
+            MACOSX_BUNDLE_INFO_PLIST "${MACOSX_BUNDLE_INFO_PLIST}"
     )
 elseif(LINUX)
     # Linux
@@ -259,9 +255,9 @@ elseif(ANDROID)
     endif()
     file(COPY "${APP_ANDROID_ICON_RES_DIR}/" DESTINATION "${ANDROID_PACKAGE_SOURCE_DIR}/res")
 
-    set_target_properties(
-        ${PROJECT_NAME} PROPERTIES
-        QT_ANDROID_PACKAGE_SOURCE_DIR "${ANDROID_PACKAGE_SOURCE_DIR}"
+    set_target_properties(${PROJECT_NAME}
+        PROPERTIES
+            QT_ANDROID_PACKAGE_SOURCE_DIR "${ANDROID_PACKAGE_SOURCE_DIR}"
     )
 else()
     message(FATAL_ERROR "Unsupported platform.")

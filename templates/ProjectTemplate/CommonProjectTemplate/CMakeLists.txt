@@ -22,7 +22,7 @@ set(SRCS
 set(PROJECT_SOURCES ${HEADERS} ${SRCS})
 
 # 配置头文件路径
-target_include_directories(
-    ${PROJECT_NAME} PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}"
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}"
 )
