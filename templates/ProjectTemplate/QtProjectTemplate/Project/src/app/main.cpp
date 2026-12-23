@@ -51,8 +51,8 @@ int main(int argc, char* argv[])
         // 加载程序设置。
         const auto& config = AppConfiguration::instance();
         // 设置语言与色彩主题。
-        LanguageManager::instance().setLanguage(config.mainGroup.language);
-        ColorSchemeManager::instance().setColorScheme(config.mainGroup.colorScheme);
+        LanguageManager::setLanguage(config.mainGroup.language);
+        ColorSchemeManager::setColorScheme(config.mainGroup.colorScheme);
     }
 
     // TODO
