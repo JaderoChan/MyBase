@@ -103,11 +103,11 @@ if(WIN32)
 endif()
 
 # 程序退出时是否提取翻译ID列表。
-option(DUMP_TRANSLATION_ID "Dump all translation IDs to temp file." OFF)
+option(ENABLE_DUMP_TRANSLATION_ID "Dump all translation IDs to temp file." OFF)
 target_compile_definitions(${PROJECT_NAME}
     PRIVATE
-        $<$<BOOL:${DUMP_TRANSLATION_ID}>:EASY_TRANSLATE_COLLECT_TRANSLATION_ID>
-        $<$<BOOL:${DUMP_TRANSLATION_ID}>:DUMP_TRANSLATION_ID>
+        $<$<BOOL:${ENABLE_DUMP_TRANSLATION_ID}>:EASY_TRANSLATE_COLLECT_TRANSLATION_ID>
+        $<$<BOOL:${ENABLE_DUMP_TRANSLATION_ID}>:DUMP_TRANSLATION_ID_ENABLED>
 )
 
 # 配置应用资源/属性。
