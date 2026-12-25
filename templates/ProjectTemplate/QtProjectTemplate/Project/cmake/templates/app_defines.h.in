@@ -1,5 +1,9 @@
 #pragma once
 
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+
 #include <qapplication.h>
 #include <qstring.h>
 
