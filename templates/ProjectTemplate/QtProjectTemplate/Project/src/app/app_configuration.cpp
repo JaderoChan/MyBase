@@ -35,10 +35,10 @@ void AppConfiguration::reload()
     QSettings qsettings;
 
     mainGroup.colorScheme = qsettings
-        .value(QStringLiteral("ColorScheme"), ColorSchemeManager::COLOR_SCHEME_AUTO)
+        .value(QStringLiteral("ColorScheme"), ColorSchemeManager::AutoScheme)
         .value<ColorSchemeManager::ColorScheme>();
     mainGroup.language    = qsettings
-        .value(QStringLiteral("Language"),    LanguageManager::LANGUAGE_AUTO)
+        .value(QStringLiteral("Language"),    LanguageManager::AutoLanguage)
         .value<LanguageManager::Language>();
 }
 

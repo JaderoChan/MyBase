@@ -29,9 +29,9 @@ LanguageManager::Language LanguageManager::systemLanguage()
 {
     switch (QLocale::system().language())
     {
-        case QLocale::Language::English: return LANGUAGE_EN;
-        case QLocale::Language::Chinese: return LANGUAGE_ZH;
-        default:                         return FALLBACK_LANGUAGE;
+        case QLocale::Language::English: return EnLanguage;
+        case QLocale::Language::Chinese: return ZhLanguage;
+        default:                         return FallbackLanguage;
     }
 }
 
@@ -39,9 +39,9 @@ QString LanguageManager::languageId(Language language)
 {
     switch (language)
     {
-        case LANGUAGE_EN: return QStringLiteral("EN");
-        case LANGUAGE_ZH: return QStringLiteral("ZH");
-        default:          return QStringLiteral("");
+        case EnLanguage: return QStringLiteral("EN");
+        case ZhLanguage: return QStringLiteral("ZH");
+        default:         return QStringLiteral("");
     }
 }
 
@@ -64,7 +64,7 @@ bool LanguageManager::eventFilter(QObject* obj, QEvent* e)
 {
     if (obj == qApp)
     {
-        if (e->type() == QEvent::LocaleChange && language_ == LANGUAGE_AUTO)
+        if (e->type() == QEvent::LocaleChange && language_ == AutoLanguage)
         {
             const auto loadedLanguage = systemLanguage();
             if (loadedLanguage_ != loadedLanguage)
@@ -83,7 +83,7 @@ LanguageManager::LanguageManager()
     : QObject()
 {
     qApp->installEventFilter(this);
-    language_       = LANGUAGE_AUTO;
+    language_       = AutoLanguage;
     loadedLanguage_ = systemLanguage();
 
     easytr::setTranslationMappingLoader(&translationMappingLoader);
@@ -102,7 +102,7 @@ void LanguageManager::setLanguageImpl(Language language)
     if (language_ != language)
     {
         language_ = language;
-        const auto loadedLanguage = language_ == LANGUAGE_AUTO ? systemLanguage() : language_;
+        const auto loadedLanguage = language_ == AutoLanguage ? systemLanguage() : language_;
         if (loadedLanguage_ != loadedLanguage)
         {
             loadedLanguage_ = loadedLanguage;
