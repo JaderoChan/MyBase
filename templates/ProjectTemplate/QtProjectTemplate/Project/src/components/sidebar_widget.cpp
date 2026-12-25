@@ -15,7 +15,7 @@ constexpr int kEntryPrimaryAlpha   = 144;
 constexpr int kEntrySecondaryAlpha = 72;
 constexpr int kAnimDurationMs      = 200;
 
-constexpr const unsigned char kMenuDarkPng[] =
+constexpr const unsigned char kDarkMenuIcon[] =
 {
     0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
     0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
@@ -203,7 +203,7 @@ constexpr const unsigned char kMenuDarkPng[] =
     0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82
 };
 
-constexpr const unsigned char kMenuLightPng[] =
+constexpr const unsigned char kLightMenuIcon[] =
 {
     0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
     0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
@@ -870,8 +870,8 @@ void SidebarWidget::refreshToggleIcon()
     const bool dark = ColorSchemeManager::loadedColorScheme() == ColorSchemeManager::DarkScheme;
     QPixmap toggleIcon;
     if (toggleIcon.loadFromData(
-        dark ? kMenuLightPng : kMenuDarkPng,
-        dark ? sizeof(kMenuLightPng) : sizeof(kMenuDarkPng)))
+        dark ? kLightMenuIcon : kDarkMenuIcon,
+        dark ? sizeof(kLightMenuIcon) : sizeof(kDarkMenuIcon)))
     {
         toggleEntry_->setIcon(toggleIcon);
     }
