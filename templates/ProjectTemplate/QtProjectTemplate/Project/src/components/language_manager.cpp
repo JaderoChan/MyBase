@@ -39,10 +39,11 @@ QString LanguageManager::languageId(Language language)
 {
     switch (language)
     {
-        case EnLanguage: return QStringLiteral("EN");
-        case ZhLanguage: return QStringLiteral("ZH");
-        default:         return QStringLiteral("");
+        case AutoLanguage: return QString();
+        case EnLanguage:   return QStringLiteral("EN");
+        case ZhLanguage:   return QStringLiteral("ZH");
     }
+    return QString();
 }
 
 void LanguageManager::setLanguage(Language language)

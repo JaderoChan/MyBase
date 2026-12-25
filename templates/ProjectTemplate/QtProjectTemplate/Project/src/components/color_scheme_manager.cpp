@@ -99,9 +99,9 @@ void ColorSchemeManager::loadColorScheme()
     {
         switch (loadedColorScheme_)
         {
+            case AutoScheme:  return;
             case DarkScheme:  hints->setColorScheme(Qt::ColorScheme::Dark);  break;
             case LightScheme: hints->setColorScheme(Qt::ColorScheme::Light); break;
-            default: return;
         }
     }
 
