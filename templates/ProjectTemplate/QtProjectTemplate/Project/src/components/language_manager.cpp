@@ -1,13 +1,14 @@
 #include "language_manager.h"
 
 #include <qapplication.h>
+#include <qdebug.h>
 #include <qlocale.h>
 
 #include <easy_translate.hpp>
 
 #include <app_defines.h>
-#include <utils/debug_output.h>
 #include <utils/file_io.h>
+#include <utils/format_string.h>
 
 namespace
 {
@@ -92,7 +93,7 @@ LanguageManager::LanguageManager()
     easytr::setLanguageMapping(easytr::LanguageMapping::fromJson(json.c_str()));
     if (easytr::languageMapping().empty())
     {
-        debugOut(qWarning(), "[LanguageManager] Failed to load language mapping or language mapping is empty.");
+        qWarning() << QStringLiteral("[LanguageManager] Failed to load language mapping or language mapping is empty.");
         return;
     }
     loadLanguage();
@@ -119,13 +120,15 @@ void LanguageManager::loadLanguage()
     const auto id = languageId(loadedLanguage_).toStdString();
     if (!easytr::hasLanguage(id))
     {
-        debugOut(qWarning(), "[LanguageManager] Language %1 is not available.", QString::fromStdString(id));
+        qWarning() << formatString(QStringLiteral(
+            "[LanguageManager] Language %1 is not available."), QString::fromStdString(id));
         return;
     }
 
     if (!easytr::setCurrentLanguage(id))
     {
-        debugOut(qWarning(), "[LanguageManager] Failed to set the language to %1.", QString::fromStdString(id));
+        qWarning() << formatString(QStringLiteral(
+            "[LanguageManager] Failed to set the language to %1."), QString::fromStdString(id));
         return;
     }
 

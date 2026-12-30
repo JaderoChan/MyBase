@@ -3,8 +3,6 @@
 #include <qsettings.h>
 #include <qtimer.h>
 
-#include <utils/debug_output.h>
-
 AppConfiguration::AppConfiguration()
     : QObject(nullptr)
 {

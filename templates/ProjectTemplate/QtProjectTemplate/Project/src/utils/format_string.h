@@ -12,9 +12,8 @@ inline QString getPreferredNumberString(int num)
 
 /** 格式化字符串便利函数。 */
 template <typename ...Args>
-QString formatString(const char* format, Args&& ...args)
+QString formatString(QString format, Args&& ...args)
 {
-    QString str(format);
-    ((str = str.arg(std::forward<Args>(args))), ...);
-    return str;
+    ((format = std::move(format.arg(std::forward<Args>(args)))), ...);
+    return format;
 }
