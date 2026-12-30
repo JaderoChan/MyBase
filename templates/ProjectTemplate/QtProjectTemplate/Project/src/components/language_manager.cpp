@@ -120,13 +120,13 @@ void LanguageManager::loadLanguage()
     const auto id = languageId(loadedLanguage_).toStdString();
     if (!easytr::hasLanguage(id))
     {
-        qWarning() << formatString("[LanguageManager] Language %1 is not available.", QString::fromStdString(id));
+        qWarning() << formatString("[LanguageManager] Language '%1' is not available.", QString::fromStdString(id));
         return;
     }
 
     if (!easytr::setCurrentLanguage(id))
     {
-        qWarning() << formatString("[LanguageManager] Failed to set the language to %1.", QString::fromStdString(id));
+        qWarning() << formatString("[LanguageManager] Failed to set the language to '%1'.", QString::fromStdString(id));
         return;
     }
 
